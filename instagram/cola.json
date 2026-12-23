@@ -1,5 +1,5 @@
 {
- "activo": false,
+ "activo": true,
  "cuenta": "marketech.concepcion",
  "igUserId": "17841446170024703",
  "piezas": [
@@ -216,11 +216,5 @@
     "instagram/media/persiana-h12.jpg"
    ]
   }
- ],
- "ensayo": [
-  "r3-blanco",
-  "story-04",
-  "carrusel-03",
-  "persiana-h01"
  ]
 }
