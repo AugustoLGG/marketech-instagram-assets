@@ -60,8 +60,19 @@ async function contenedor(ig, p) {
   if (!v.ok) throw new Error(`No se pudo bajar ${p.media[0]} (${v.status})`);
   const buf = Buffer.from(await v.arrayBuffer());
   const c = await api(`${ig}/media`, { ...base, upload_type: 'resumable' }, 'POST');
-  const r = await fetch(c.uri, { method: 'POST', headers: { Authorization: `OAuth ${token}`, offset: '0', file_size: String(buf.length) }, body: buf });
-  if (!r.ok) throw new Error(`Falló la subida (${r.status}): ${(await r.text()).slice(0, 200)}`);
+  const PARTE = 8 * 1024 * 1024;
+  for (let off = 0; off < buf.length; off += PARTE) {
+    const r = await fetch(c.uri, {
+      method: 'POST',
+      headers: { Authorization: `OAuth ${token}`, offset: String(off), file_size: String(buf.length) },
+      body: buf.subarray(off, off + PARTE)
+    });
+    const d = await r.json().catch(() => ({}));
+    const ultima = off + PARTE >= buf.length;
+    // En la última parte Meta suele responder ProcessingFailedError aunque el video quede bien: decide listo().
+    const ok = (r.status === 206 && !ultima) || (r.ok && d.success !== false) || (ultima && d?.debug_info?.type === 'ProcessingFailedError');
+    if (!ok) throw new Error(`Falló la subida (${r.status}, byte ${off}): ${JSON.stringify(d).slice(0, 200)}`);
+  }
   return c.id;
 }
 
