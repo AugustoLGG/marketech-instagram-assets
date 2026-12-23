@@ -74,6 +74,11 @@ if (!cola.activo) {
     const { username } = await api(cola.igUserId, { fields: 'username' });
     const { data } = await api(`${cola.igUserId}/content_publishing_limit`, { fields: 'quota_usage' });
     estado = { tokenOk: username === cola.cuenta, cuenta: username, puedePublicar: Array.isArray(data) };
+    // "ensayo": ids que se preparan en Instagram sin publicarlos (el contenedor vence solo a las 24 h).
+    for (const id of cola.ensayo || []) {
+      await listo(await contenedor(cola.igUserId, cola.piezas.find((p) => p.id === id)));
+      (estado.ensayoOk ||= []).push(id);
+    }
   } catch (e) { estado = { tokenOk: false, error: e.message }; }
   console.log(estado);
   guardar(ESTADO, estado, 'Comprobación del token de Instagram');
