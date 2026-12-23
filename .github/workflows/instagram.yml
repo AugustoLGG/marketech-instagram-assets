@@ -1,0 +1,31 @@
+name: Publicar en Instagram
+on:
+  schedule: # UTC. Argentina es UTC-3: 9:00, 12:00, 13:00 y 20:30, con reintentos.
+    - cron: '2-59/10 12-17 * * *'
+    - cron: '32-59/10 23 * * *'
+    - cron: '2-59/10 0-2 * * *'
+  push:
+    branches: [main]
+    paths: ['instagram/cola.json', 'instagram/publicar.mjs', '.github/workflows/instagram.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            instagram/cola.json
+            instagram/estado.json
+            instagram/publicar.mjs
+          sparse-checkout-cone-mode: false
+      - run: node instagram/publicar.mjs
+        env:
+          IG_TOKEN: ${{ secrets.MARKETECH_IG_TOKEN }}
