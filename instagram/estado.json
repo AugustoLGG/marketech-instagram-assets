@@ -1,5 +1,4 @@
 {
- "tokenOk": true,
- "cuenta": "marketech.concepcion",
- "puedePublicar": true
+ "tokenOk": false,
+ "error": "Falló la subida (400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
 }
