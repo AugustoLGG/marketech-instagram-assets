@@ -1,4 +1,11 @@
 {
- "tokenOk": false,
- "error": "Falló la subida (400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+ "tokenOk": true,
+ "cuenta": "marketech.concepcion",
+ "puedePublicar": true,
+ "ensayoOk": [
+  "r3-blanco",
+  "story-04",
+  "carrusel-03",
+  "persiana-h01"
+ ]
 }
