@@ -1,9 +1,7 @@
 name: Publicar en Instagram
 on:
-  schedule: # UTC. Argentina es UTC-3: 9:00, 12:00, 13:00 y 20:30, con reintentos.
-    - cron: '2-59/10 12-17 * * *'
-    - cron: '32-59/10 23 * * *'
-    - cron: '2-59/10 0-2 * * *'
+  schedule: # GitHub atrasa o saltea corridas: se piden muchas y cada una espera la próxima pieza (hasta 5 h).
+    - cron: '7,37 * * * *'
   push:
     branches: [main]
     paths: ['instagram/cola.json', 'instagram/publicar.mjs', '.github/workflows/instagram.yml']
@@ -16,7 +14,7 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:

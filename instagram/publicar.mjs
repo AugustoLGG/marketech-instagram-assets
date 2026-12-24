@@ -76,7 +76,7 @@ async function contenedor(ig, p) {
   return c.id;
 }
 
-const cola = leer(COLA);
+let cola = leer(COLA);
 if (!token) { console.log('Falta el secreto MARKETECH_IG_TOKEN: no se hace nada.'); process.exit(0); }
 
 if (!cola.activo) {
@@ -96,19 +96,17 @@ if (!cola.activo) {
   process.exit(0);
 }
 
-const ahora = Date.now();
-const vencidas = cola.piezas
-  .filter((p) => !p.publicado && !p.revisar && Date.parse(p.cuando) <= ahora && ahora - Date.parse(p.cuando) < MAX_ATRASO_MS)
+// GitHub atrasa o saltea muchas corridas programadas. Por eso, si falta poco para una pieza,
+// la corrida se queda esperando y publica a horario, releyendo la cola cada 5 minutos.
+const FIN = Date.now() + 310 * 60 * 1000;
+const pendientes = () => cola.piezas
+  .filter((p) => !p.publicado && !p.revisar && Date.now() - Date.parse(p.cuando) < MAX_ATRASO_MS)
   .sort((a, b) => Date.parse(a.cuando) - Date.parse(b.cuando));
-console.log(`${vencidas.length} piezas para publicar ahora`);
-if (!vencidas.length) process.exit(0);
 
-const { username } = await api(cola.igUserId, { fields: 'username' });
-if (username !== cola.cuenta) throw new Error(`El token es de otra cuenta: ${username}`);
-
-let fallas = 0;
-for (const p of vencidas) {
+async function publicar(p) {
   try {
+    const { username } = await api(cola.igUserId, { fields: 'username' });
+    if (username !== cola.cuenta) throw new Error(`El token es de otra cuenta: ${username}`);
     const creacion = await contenedor(cola.igUserId, p);
     await listo(creacion);
     p.revisar = true;
@@ -118,7 +116,7 @@ for (const p of vencidas) {
       d = await api(`${cola.igUserId}/media_publish`, { creation_id: creacion }, 'POST');
     } catch (e) {
       // Meta respondió que no: se puede reintentar. Un corte de red deja la marca puesta.
-      if (e.message.startsWith('Meta (4')) { delete p.revisar; }
+      if (e.message.startsWith('Meta (4')) delete p.revisar;
       throw e;
     }
     delete p.revisar;
@@ -126,11 +124,27 @@ for (const p of vencidas) {
     Object.assign(p, { publicado: true, idPublicado: d.id, publicadoEl: new Date().toISOString() });
     guardar(COLA, cola, `${p.id}: publicado`);
     console.log(`${p.id} PUBLICADO ${d.id}`);
+    return true;
   } catch (e) {
-    fallas++;
     p.error = e.message.slice(0, 300);
     console.log(`${p.id} ERROR ${p.error}`);
     guardar(COLA, cola, `${p.id}: error`);
+    return false;
   }
 }
-process.exitCode = fallas ? 1 : 0;
+
+const fallidas = new Set();
+while (cola.activo) {
+  const proxima = pendientes().find((p) => !fallidas.has(p.id));
+  if (!proxima || Date.parse(proxima.cuando) > FIN) break;
+  const falta = Date.parse(proxima.cuando) - Date.now();
+  if (falta > 0) {
+    console.log(`${proxima.id}: faltan ${Math.ceil(falta / 60000)} min`);
+    await esperar(Math.min(falta, 5 * 60 * 1000));
+  } else if (!(await publicar(proxima))) fallidas.add(proxima.id);
+  git('fetch', '--depth=1', 'origin', 'main');
+  git('reset', '--hard', 'origin/main');
+  cola = leer(COLA);
+}
+console.log('Nada más para esta corrida');
+process.exitCode = fallidas.size ? 1 : 0;
