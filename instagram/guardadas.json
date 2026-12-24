@@ -1,0 +1,50 @@
+{
+ "nota": "Piezas sacadas de la cola el 23/12 por genéricas. No se publican; quedan guardadas.",
+ "piezas": [
+  {
+   "id": "story-04",
+   "tipo": "story",
+   "cuando": "2026-12-24T12:00:00-03:00",
+   "media": [
+    "instagram/media/story-04.mp4"
+   ]
+  },
+  {
+   "id": "story-05",
+   "tipo": "story",
+   "cuando": "2026-12-25T12:00:00-03:00",
+   "media": [
+    "instagram/media/story-05.mp4"
+   ]
+  },
+  {
+   "id": "carrusel-03",
+   "tipo": "carrusel",
+   "cuando": "2026-12-25T13:00:00-03:00",
+   "media": [
+    "instagram/media/carrusel-03/01.jpg",
+    "instagram/media/carrusel-03/02.jpg",
+    "instagram/media/carrusel-03/03.jpg",
+    "instagram/media/carrusel-03/04.jpg",
+    "instagram/media/carrusel-03/05.jpg"
+   ],
+   "caption": "¿Precio? ¿Talles? ¿Colores? Dejá de responder lo mismo en cada mensaje.\nCon un catálogo web fijo en tu bio, tus clientes ven categorías, talles y precios a cualquier hora y te escriben directo por WhatsApp con la prenda elegida.\nPlanes: Nivel 1 Vidriera desde $150.000 (online en 12 h) y Nivel 2 Catálogo Interactivo + QR desde $300.000 (online en 24 h). El precio depende de la cantidad de productos. Abono mensual opcional $25.000/mes con el primer mes gratis.\nEscribinos DEMO por WhatsApp al 3865 56-1610 (https://wa.me/5493865561610). Demo con imágenes de ejemplo.\n#markettech #indumentaria #catalogo #concepciontucuman"
+  },
+  {
+   "id": "story-06",
+   "tipo": "story",
+   "cuando": "2026-12-26T12:00:00-03:00",
+   "media": [
+    "instagram/media/story-06.mp4"
+   ]
+  },
+  {
+   "id": "story-07",
+   "tipo": "story",
+   "cuando": "2026-12-27T12:00:00-03:00",
+   "media": [
+    "instagram/media/story-07.mp4"
+   ]
+  }
+ ]
+}
