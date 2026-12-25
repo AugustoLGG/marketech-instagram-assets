@@ -45,7 +45,9 @@
    "media": [
     "instagram/media/historia-25.jpg"
    ],
-   "revisar": true
+   "publicado": true,
+   "idPublicado": "18132966506480338",
+   "publicadoEl": "2026-12-25T15:00:15.766Z"
   },
   {
    "id": "carrusel-rubros",
