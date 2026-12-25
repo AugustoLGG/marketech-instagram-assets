@@ -53,7 +53,9 @@ async function contenedor(ig, p) {
     for (const h of hijos) await listo(h);
     return (await api(`${ig}/media`, { media_type: 'CAROUSEL', children: hijos.join(','), caption: p.caption }, 'POST')).id;
   }
+  if (p.tipo === 'foto') return (await api(`${ig}/media`, { image_url: urls[0], caption: p.caption }, 'POST')).id;
   const base = p.tipo === 'story' ? { media_type: 'STORIES' } : { media_type: 'REELS', caption: p.caption };
+  if (p.portada) base.cover_url = CRUDO + p.portada;
   if (/\.jpg$/.test(urls[0])) return (await api(`${ig}/media`, { ...base, image_url: urls[0] }, 'POST')).id;
 
   const v = await fetch(urls[0]);
