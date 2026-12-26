@@ -84,7 +84,8 @@
    "media": [
     "facebook/hora-pico.mp4"
    ],
-   "caption": "¿Cuánto perdés por noche sin web cuando se junta gente en hora pico? En un ejemplo numérico de 5 clientes que no esperaron respuesta con un ticket de $12.000, son $60.000 en una sola noche (no es promesa de resultados). Con tu propia web tu cliente mira precios y manda el pedido armado directo a tu WhatsApp las 24 horas: N1 Vidriera $150.000 a $200.000 (lista en 12 h) y N2 Interactiva con panel de agotados $300.000 a $400.000 según cantidad de productos (lista en 24 h). Abono opcional $25.000/mes (1er mes gratis). Escribinos WEB o consultanos al 3865 56-1610 (https://wa.me/5493865561610). Demo con imágenes de ejemplo.\n\n#markettech #paginasweb #menuqr"
+   "caption": "¿Cuánto perdés por noche sin web cuando se junta gente en hora pico? En un ejemplo numérico de 5 clientes que no esperaron respuesta con un ticket de $12.000, son $60.000 en una sola noche (no es promesa de resultados). Con tu propia web tu cliente mira precios y manda el pedido armado directo a tu WhatsApp las 24 horas: N1 Vidriera $150.000 a $200.000 (lista en 12 h) y N2 Interactiva con panel de agotados $300.000 a $400.000 según cantidad de productos (lista en 24 h). Abono opcional $25.000/mes (1er mes gratis). Escribinos WEB o consultanos al 3865 56-1610 (https://wa.me/5493865561610). Demo con imágenes de ejemplo.\n\n#markettech #paginasweb #menuqr",
+   "error": "Meta (400): {\"message\":\"Unsupported get request. Object with ID '17841446170024703' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMeth"
   },
   {
    "id": "historia-demo-26",
