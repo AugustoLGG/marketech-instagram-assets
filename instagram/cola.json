@@ -134,7 +134,8 @@
     "instagram/media/serie-rubros/peluqueria.mp4"
    ],
    "portada": "instagram/media/serie-rubros/portada-peluqueria.jpg",
-   "caption": "Así quedaría la web de tu peluquería: tus clientes ven precios y duración, eligen día y hora, y el turno te llega por WhatsApp.\n\nComentá WEB y te armamos una muestra gratis de cómo quedaría la tuya, antes de pagar. Hacemos webs para negocios de cualquier lugar del país. También por WhatsApp: 3865 56-1610.\n\nDemo con imágenes de ejemplo.\n\n#peluqueria #barberia #turnosonline #paginasweb"
+   "caption": "Así quedaría la web de tu peluquería: tus clientes ven precios y duración, eligen día y hora, y el turno te llega por WhatsApp.\n\nComentá WEB y te armamos una muestra gratis de cómo quedaría la tuya, antes de pagar. Hacemos webs para negocios de cualquier lugar del país. También por WhatsApp: 3865 56-1610.\n\nDemo con imágenes de ejemplo.\n\n#peluqueria #barberia #turnosonline #paginasweb",
+   "error": "Meta (400): {\"message\":\"Unsupported get request. Object with ID '17841446170024703' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMeth"
   },
   {
    "id": "persiana-h01",
