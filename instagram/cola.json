@@ -153,7 +153,8 @@
    "media": [
     "facebook/siesta.mp4"
    ],
-   "caption": "Bajaste la persiana y alguien ya está pensando qué cenar.\n\nCon tu web mira la carta, elige y te deja el pedido en WhatsApp. Vos lo confirmás cuando abrís.\n\nEscribinos DEMO por WhatsApp al 3865 56-1610 y te mostramos cómo quedaría la de tu local antes de que pagues.\n\nDemo con imágenes de ejemplo.\n\n#markettech #cartadigital #paginasweb"
+   "caption": "Bajaste la persiana y alguien ya está pensando qué cenar.\n\nCon tu web mira la carta, elige y te deja el pedido en WhatsApp. Vos lo confirmás cuando abrís.\n\nEscribinos DEMO por WhatsApp al 3865 56-1610 y te mostramos cómo quedaría la de tu local antes de que pagues.\n\nDemo con imágenes de ejemplo.\n\n#markettech #cartadigital #paginasweb",
+   "error": "Meta (400): {\"message\":\"Unsupported get request. Object with ID '17841446170024703' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMeth"
   },
   {
    "id": "persiana-h02",
