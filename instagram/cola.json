@@ -178,7 +178,8 @@
     "instagram/media/persiana-carrusel-carteles/06.jpg",
     "instagram/media/persiana-carrusel-carteles/07.jpg"
    ],
-   "caption": "Cinco carteles de puerta y qué escribir en su lugar. No hay que comprar nada: un cartón, un fibrón y dos minutos.\n\nGuardalo para cuando cierres hoy. Y si conocés a alguien que atiende un local, mandáselo.\n\n¿Qué dice el cartel de tu puerta? Contanos en los comentarios.\n\nDemo con imágenes de ejemplo.\n\n#markettech #cartadigital #paginasweb #comercios"
+   "caption": "Cinco carteles de puerta y qué escribir en su lugar. No hay que comprar nada: un cartón, un fibrón y dos minutos.\n\nGuardalo para cuando cierres hoy. Y si conocés a alguien que atiende un local, mandáselo.\n\n¿Qué dice el cartel de tu puerta? Contanos en los comentarios.\n\nDemo con imágenes de ejemplo.\n\n#markettech #cartadigital #paginasweb #comercios",
+   "error": "Meta (400): {\"message\":\"Unsupported get request. Object with ID '17841446170024703' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMeth"
   },
   {
    "id": "persiana-h03",
