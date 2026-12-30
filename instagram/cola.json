@@ -198,7 +198,8 @@
     "instagram/media/serie-rubros/ferreteria.mp4"
    ],
    "portada": "instagram/media/serie-rubros/portada-ferreteria.jpg",
-   "caption": "Así quedaría la web de tu ferretería: tu cliente busca lo que le falta, arma su lista con precios y te pide el presupuesto por WhatsApp.\n\nComentá WEB y te armamos una muestra gratis de cómo quedaría la tuya, antes de pagar. Hacemos webs para negocios de cualquier lugar del país. También por WhatsApp: 3865 56-1610.\n\nDemo con imágenes de ejemplo.\n\n#ferreteria #comercios #paginasweb"
+   "caption": "Así quedaría la web de tu ferretería: tu cliente busca lo que le falta, arma su lista con precios y te pide el presupuesto por WhatsApp.\n\nComentá WEB y te armamos una muestra gratis de cómo quedaría la tuya, antes de pagar. Hacemos webs para negocios de cualquier lugar del país. También por WhatsApp: 3865 56-1610.\n\nDemo con imágenes de ejemplo.\n\n#ferreteria #comercios #paginasweb",
+   "error": "Meta (400): {\"message\":\"Unsupported get request. Object with ID '17841446170024703' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMeth"
   },
   {
    "id": "persiana-h04",
