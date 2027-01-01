@@ -216,7 +216,8 @@
    "cuando": "2027-01-01T12:00:00-03:00",
    "media": [
     "instagram/media/persiana-h05.jpg"
-   ]
+   ],
+   "error": "Meta (400): {\"message\":\"Unsupported get request. Object with ID '17841446170024703' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMeth"
   },
   {
    "id": "persiana-h06",
